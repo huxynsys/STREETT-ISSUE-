@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import * as reports from '../services/reports';
 import { Landing } from './Landing';
@@ -38,7 +38,9 @@ describe('Landing', () => {
   it('still renders and shows dashes when the stats read fails', async () => {
     vi.mocked(reports.getStats).mockRejectedValue(new Error('offline'));
     renderLanding();
-    expect(await screen.findAllByText('—')).toHaveLength(3);
+    expect(reports.getStats).toHaveBeenCalled();
+    await act(async () => {}); // let the rejected promise settle
+    expect(screen.getAllByText('—')).toHaveLength(3);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Report an Issue' })).toBeInTheDocument();
   });

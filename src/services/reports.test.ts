@@ -99,9 +99,10 @@ describe('reads', () => {
   beforeEach(() => vi.resetAllMocks());
 
   it('getStats counts reports by status', async () => {
-    from().mockReturnValue(
-      chain({ data: [{ status: 'pending' }, { status: 'resolved' }, { status: 'resolved' }], error: null }) as never,
-    );
+    from()
+      .mockReturnValueOnce(chain({ count: 1, error: null }) as never)
+      .mockReturnValueOnce(chain({ count: 0, error: null }) as never)
+      .mockReturnValueOnce(chain({ count: 2, error: null }) as never);
     expect(await getStats()).toEqual({ total: 3, pending: 1, in_progress: 0, resolved: 2 });
   });
 

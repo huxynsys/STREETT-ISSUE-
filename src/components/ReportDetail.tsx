@@ -4,7 +4,7 @@ import { formatDate } from '../lib/format';
 import { listUpdates } from '../services/updates';
 import type { Report } from '../types/report';
 import { ReportsMap } from './ReportsMap';
-import { ErrorState, LoadingState } from './States';
+import { EmptyState, ErrorState, LoadingState } from './States';
 import { StatusBadge } from './StatusBadge';
 
 interface Props {
@@ -20,7 +20,7 @@ export function ReportDetail({ report, version = 0 }: Props) {
     <article className="space-y-6">
       <header className="space-y-2">
         <p className="text-sm text-muted">{report.report_number}</p>
-        <h1 className="text-2xl font-bold">{report.title}</h1>
+        <h1 className="break-words text-2xl font-bold">{report.title}</h1>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
           <StatusBadge status={report.status} />
           <span>{categoryLabel(report.category)}</span>
@@ -52,7 +52,8 @@ export function ReportDetail({ report, version = 0 }: Props) {
         </h2>
         {updates.loading && !updates.data && <LoadingState label="Loading history…" />}
         {updates.error && <ErrorState message={updates.error} onRetry={updates.reload} />}
-        {updates.data && (
+        {updates.data && updates.data.length === 0 && <EmptyState>No updates yet.</EmptyState>}
+        {updates.data && updates.data.length > 0 && (
           <ol aria-label="Update history" className="space-y-3 border-l-2 border-line pl-4">
             {updates.data.map((update) => (
               <li key={update.id} className="space-y-1">

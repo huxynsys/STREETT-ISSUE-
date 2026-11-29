@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import { Link, NavLink, Outlet } from 'react-router-dom';
+import { isSupabaseConfigured } from '../services/supabase';
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -36,6 +37,11 @@ export function Layout() {
           </nav>
         </div>
       </header>
+      {!isSupabaseConfigured && (
+        <p role="alert" className="bg-warning-bg px-4 py-2 text-center text-sm text-warning">
+          The app is not connected to Supabase. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.
+        </p>
+      )}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
         <Outlet />
       </main>

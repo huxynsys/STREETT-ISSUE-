@@ -59,9 +59,15 @@ export async function addUpdate(input: AddUpdateInput): Promise<void> {
   });
   if (insertError) throw new Error(`Could not save the update: ${insertError.message}`);
 
-  const { error: updateError } = await supabase
+  // Match on the current status too, so a stale screen or double submit cannot apply a step twice.
+  const { data: changed, error: updateError } = await supabase
     .from('reports')
     .update({ status: newStatus, updated_at: new Date().toISOString() })
-    .eq('id', reportId);
+    .eq('id', reportId)
+    .eq('status', currentStatus)
+    .select('id');
   if (updateError) throw new Error(`Could not change the status: ${updateError.message}`);
+  if (!changed || changed.length === 0) {
+    throw new Error('The report was changed by someone else. Reload the page and try again.');
+  }
 }

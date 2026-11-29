@@ -54,7 +54,7 @@ describe('addUpdate', () => {
 
   it('adds a history row and then updates the report status', async () => {
     const updates = chain({ error: null });
-    const reports = chain({ error: null });
+    const reports = chain({ data: [{ id: 'r1' }], error: null });
     from().mockReturnValueOnce(updates as never).mockReturnValueOnce(reports as never);
 
     await addUpdate({ reportId: 'r1', currentStatus: 'pending', newStatus: 'in_progress', comment: ' On it ' });
@@ -69,11 +69,23 @@ describe('addUpdate', () => {
       expect.objectContaining({ status: 'in_progress', updated_at: expect.any(String) }),
     );
     expect(reports.eq).toHaveBeenCalledWith('id', 'r1');
+    expect(reports.eq).toHaveBeenCalledWith('status', 'pending');
+  });
+
+  it('fails when no report row was changed', async () => {
+    from()
+      .mockReturnValueOnce(chain({ error: null }) as never)
+      .mockReturnValueOnce(chain({ data: [], error: null }) as never);
+    await expect(
+      addUpdate({ reportId: 'r1', currentStatus: 'pending', newStatus: 'in_progress', comment: 'x' }),
+    ).rejects.toThrow(/changed by someone else/);
   });
 
   it('stores the evidence URL when resolving', async () => {
     const updates = chain({ error: null });
-    from().mockReturnValueOnce(updates as never).mockReturnValueOnce(chain({ error: null }) as never);
+    from()
+      .mockReturnValueOnce(updates as never)
+      .mockReturnValueOnce(chain({ data: [{ id: 'r1' }], error: null }) as never);
 
     await addUpdate({
       reportId: 'r1',

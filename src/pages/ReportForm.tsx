@@ -39,29 +39,32 @@ export function ReportForm() {
   const [locating, setLocating] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [created, setCreated] = useState<Report | null>(null);
-  const [nearby, setNearby] = useState<NearbyReport[]>([]);
+  const [openReports, setOpenReports] = useState<Report[]>([]);
 
   const point = parsePoint(latitude, longitude);
 
-  // R8: advisory warning about open reports of the same category within 100 m.
+  // R8: fetch open reports of the chosen category once, then measure distance locally.
   useEffect(() => {
-    if (!category || !point) {
-      setNearby([]);
+    if (!category) {
+      setOpenReports([]);
       return;
     }
     let active = true;
     listOpenReportsByCategory(category as Category)
       .then((rows) => {
-        if (active) setNearby(filterNearby(rows, point, category as Category));
+        if (active) setOpenReports(rows);
       })
       .catch(() => {
-        if (active) setNearby([]);
+        if (active) setOpenReports([]);
       });
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, point?.lat, point?.lng]);
+  }, [category]);
+
+  // Advisory only: open reports of the same category within 100 m.
+  const nearby: NearbyReport[] =
+    category && point ? filterNearby(openReports, point, category as Category) : [];
 
   function setLocation(lat: number, lng: number) {
     setLatitude(lat.toFixed(5));
@@ -76,7 +79,7 @@ export function ReportForm() {
     setErrors((prev) => ({ ...prev, photo: problem ?? undefined }));
   }
 
-  function useMyLocation() {
+  function handleUseMyLocation() {
     if (!('geolocation' in navigator)) {
       setErrors((prev) => ({ ...prev, location: 'Your browser cannot share your location. Use the map instead.' }));
       return;
@@ -218,7 +221,7 @@ export function ReportForm() {
         <MapPicker value={point} onChange={(p) => setLocation(p.lat, p.lng)} />
         <button
           type="button"
-          onClick={useMyLocation}
+          onClick={handleUseMyLocation}
           disabled={locating}
           className="rounded border border-brand px-3 py-1.5 text-sm font-medium text-brand disabled:opacity-60"
         >

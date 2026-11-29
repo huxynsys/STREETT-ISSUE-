@@ -27,6 +27,9 @@ describe('PublicMap', () => {
     expect(markers[0].dataset.html).toContain('bg-status-pending');
     expect(markers[1].dataset.html).toContain('bg-status-in-progress');
     expect(markers[2].dataset.html).toContain('bg-status-resolved');
+    expect(markers[0].dataset.html).toContain('!');
+    expect(markers[1].dataset.html).toContain('…');
+    expect(markers[2].dataset.html).toContain('✓');
     expect(screen.getAllByRole('link', { name: 'View details' })[0]).toHaveAttribute('href', '/reports/a');
   });
 

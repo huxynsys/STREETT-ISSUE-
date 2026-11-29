@@ -1,4 +1,4 @@
-import { countByStatus } from '../lib/status';
+import { STATUSES } from '../lib/status';
 import { generateReportNumber } from '../lib/reportNumber';
 import type { Category, NewReport, Report, ReportFilters, Stats } from '../types/report';
 import { uploadImage } from './storage';
@@ -28,7 +28,11 @@ export async function createReport(input: NewReport): Promise<Report> {
 
     if (!error && data) {
       const report = data as Report;
-      await insertInitialUpdate(report.id);
+      try {
+        await insertInitialUpdate(report.id);
+      } catch {
+        // The report is saved. A missing first history row must not make the citizen submit twice.
+      }
       return report;
     }
     if (error?.code !== UNIQUE_VIOLATION) {
@@ -75,9 +79,18 @@ export async function getReportByNumber(reportNumber: string): Promise<Report | 
 }
 
 export async function getStats(): Promise<Stats> {
-  const { data, error } = await supabase.from('reports').select('status');
-  if (error) throw new Error(`Could not load statistics: ${error.message}`);
-  return countByStatus((data ?? []) as Pick<Report, 'status'>[]);
+  // One head-only count per status, so the numbers are not capped by the row limit.
+  const [pending, in_progress, resolved] = await Promise.all(
+    STATUSES.map(async (status) => {
+      const { count, error } = await supabase
+        .from('reports')
+        .select('*', { count: 'exact', head: true })
+        .eq('status', status);
+      if (error) throw new Error(`Could not load statistics: ${error.message}`);
+      return count ?? 0;
+    }),
+  );
+  return { total: pending + in_progress + resolved, pending, in_progress, resolved };
 }
 
 /** Open (not resolved) reports of one category, for the duplicate warning. */

@@ -22,12 +22,19 @@ const DOT_CLASS: Record<Status, string> = {
   resolved: 'bg-status-resolved',
 };
 
+// A glyph per status, so the marker never relies on colour alone.
+const GLYPH: Record<Status, string> = {
+  pending: '!',
+  in_progress: '…',
+  resolved: '✓',
+};
+
 export function statusIcon(status: Status): L.DivIcon {
   return L.divIcon({
     className: '',
-    html: `<span class="block h-5 w-5 rounded-full border-2 border-white shadow ${DOT_CLASS[status]}"></span>`,
-    iconSize: [20, 20],
-    iconAnchor: [10, 10],
-    popupAnchor: [0, -10],
+    html: `<span class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-surface text-xs font-bold leading-none text-surface shadow ${DOT_CLASS[status]}">${GLYPH[status]}</span>`,
+    iconSize: [24, 24],
+    iconAnchor: [12, 12],
+    popupAnchor: [0, -12],
   });
 }

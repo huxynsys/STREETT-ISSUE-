@@ -20,9 +20,11 @@ create table if not exists public.report_updates (
   id uuid primary key default gen_random_uuid(),
   report_id uuid not null references public.reports (id) on delete cascade,
   status text not null check (status in ('pending', 'in_progress', 'resolved')),
-  comment text not null,
+  comment text not null check (char_length(trim(comment)) > 0),
   evidence_url text,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  -- A resolved update must carry the "after" photo.
+  check (status <> 'resolved' or evidence_url is not null)
 );
 
 create index if not exists reports_status_idx on public.reports (status);
@@ -60,6 +62,29 @@ create policy "updates are readable" on public.report_updates
 drop policy if exists "updates can be added" on public.report_updates;
 create policy "updates can be added" on public.report_updates
   for insert to anon, authenticated with check (true);
+
+-- Only the next status is allowed: pending -> in_progress -> resolved.
+create or replace function public.enforce_status_transition()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.status is distinct from old.status then
+    if not (
+      (old.status = 'pending' and new.status = 'in_progress')
+      or (old.status = 'in_progress' and new.status = 'resolved')
+    ) then
+      raise exception 'Invalid status change from % to %', old.status, new.status;
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists reports_status_transition on public.reports;
+create trigger reports_status_transition
+  before update on public.reports
+  for each row execute function public.enforce_status_transition();
 
 -- Storage bucket: public read, anonymous insert only, 5 MB, images only.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
