@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check new UI files against design rules",
+      "trigger": "PostFileCreate",
+      "description": "Checks a newly created component or page against the design steering file.",
+      "matcher": "src[\\\\/](components|pages)[\\\\/].*\\.tsx$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new component or page file was just created. Read .kiro/steering/design.md and check the new file against it: palette tokens (no hard-coded colours), text uses ink or muted rather than palette colours, buttons at least 44px tall, StatusBadge with icon and label for statuses, loading, empty and error states, labels on inputs, alt text on images, aria-label on icon-only buttons, and responsive behaviour (citizen pages mobile-first, admin pages desktop-first). Also check .kiro/steering/structure.md: no direct Supabase imports in components or pages. Fix small violations in that file. Report anything larger in one short list."
+      }
+    }
+  ]
+}

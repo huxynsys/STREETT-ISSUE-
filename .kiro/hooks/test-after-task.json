@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests after each task",
+      "trigger": "PostTaskExec",
+      "description": "After a task, run the test suite and fix failures before the next task.",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just finished. Run `npm run test -- --run`, then `npm run lint` and `npm run build`. If package.json does not exist yet, say so and skip. If anything fails, fix the cause in the code or the test (never delete or weaken a test just to pass) and re-run until all three pass, or follow the rule: if the same problem fails twice, stop, summarise and offer two options. Report the real results in two or three lines before starting the next task."
+      }
+    }
+  ]
+}
