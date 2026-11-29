@@ -15,7 +15,7 @@ export function Layout() {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2 text-lg font-bold text-brand-dark">
+          <Link to="/" className="flex items-center gap-2 text-lg font-bold text-ink">
             <MapPin aria-hidden className="h-5 w-5" />
             Street Issues
           </Link>
@@ -26,8 +26,8 @@ export function Layout() {
                 to={link.to}
                 end={link.end}
                 className={({ isActive }) =>
-                  `rounded px-3 py-1.5 font-medium ${
-                    isActive ? 'bg-brand text-surface' : 'text-muted hover:bg-canvas'
+                  `inline-flex min-h-11 items-center rounded px-3 font-medium ${
+                    isActive ? 'bg-brand text-ink' : 'text-muted hover:bg-soft'
                   }`
                 }
               >

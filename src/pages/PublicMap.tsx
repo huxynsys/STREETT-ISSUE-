@@ -21,7 +21,7 @@ export function PublicMap() {
       {reports.data && (
         <>
           {reports.data.length === 0 && <p className="text-muted">No reports to show yet.</p>}
-          <ReportsMap reports={reports.data} className="h-[28rem] w-full rounded-lg border border-line" />
+          <ReportsMap reports={reports.data} className="h-[28rem] w-full rounded-xl border border-line" />
         </>
       )}
     </div>

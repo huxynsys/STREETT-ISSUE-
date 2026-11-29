@@ -10,7 +10,7 @@ export function LoadingState({ label = 'Loading…' }: { label?: string }) {
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div role="alert" className="rounded-lg border border-danger bg-danger-bg p-4 text-danger">
+    <div role="alert" className="rounded-xl border border-danger bg-danger-bg p-4 text-danger">
       <p>{message}</p>
       {onRetry && (
         <button
@@ -27,7 +27,7 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry?: ()
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-dashed border-line bg-surface p-8 text-center text-muted">
+    <div className="rounded-xl border border-dashed border-line bg-surface p-8 text-center text-muted">
       {children}
     </div>
   );

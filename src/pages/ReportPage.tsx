@@ -10,7 +10,7 @@ export function ReportPage() {
 
   return (
     <div className="space-y-4">
-      <Link to="/dashboard" className="text-sm text-brand underline">
+      <Link to="/dashboard" className="text-sm text-ink underline">
         Back to my reports
       </Link>
       {report.loading && !report.data && <LoadingState label="Loading report…" />}

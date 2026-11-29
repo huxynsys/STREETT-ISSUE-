@@ -6,8 +6,8 @@ export const CATEGORIES: ReadonlyArray<{ value: Category; label: string }> = [
   { value: 'water_leak', label: 'Water leak' },
   { value: 'streetlight', label: 'Broken streetlight' },
   { value: 'drainage', label: 'Blocked drain' },
-  { value: 'road_damage', label: 'Road damage' },
-  { value: 'other', label: 'Other' },
+  { value: 'sewerage', label: 'Sewerage' },
+  { value: 'public_infrastructure', label: 'Public infrastructure' },
 ];
 
 export function categoryLabel(category: Category): string {

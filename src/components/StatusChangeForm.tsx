@@ -18,7 +18,7 @@ export function StatusChangeForm({ report, onChanged }: Props) {
   const [saving, setSaving] = useState(false);
 
   if (!next) {
-    return <p className="rounded-lg border border-line bg-surface p-4">No further status changes. This report is resolved.</p>;
+    return <p className="rounded-xl border border-line bg-surface shadow-sm p-4">No further status changes. This report is resolved.</p>;
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -46,7 +46,7 @@ export function StatusChangeForm({ report, onChanged }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-lg border border-line bg-surface p-4">
+    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-xl border border-line bg-surface shadow-sm p-4">
       <h2 className="text-lg font-semibold">Update status</h2>
       <div>
         <label htmlFor="status-comment" className="mb-1 block text-sm font-medium">
@@ -82,7 +82,7 @@ export function StatusChangeForm({ report, onChanged }: Props) {
       <button
         type="submit"
         disabled={saving}
-        className="rounded bg-brand px-4 py-2 font-medium text-surface disabled:opacity-60"
+        className="rounded bg-brand px-4 py-2 font-medium text-ink disabled:opacity-60"
       >
         {saving ? 'Saving…' : `Move to ${STATUS_LABELS[next]}`}
       </button>

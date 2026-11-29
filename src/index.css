@@ -1,27 +1,43 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand: #1d4ed8;
-  --color-brand-dark: #1e3a8a;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-line: #e2e8f0;
+  /* Palette (design.md). Text is always ink or muted, never a palette colour. */
+  --color-canvas: #fffdf6;
+  --color-surface: #faf6e9;
+  --color-soft: #ddeb9d;
+  --color-brand: #a0c878;
+  --color-ink: #1f2a1c;
+  --color-muted: #4b5a47;
+  --color-line: #e6e0c8;
+  /* Feedback colours */
   --color-danger: #b91c1c;
   --color-danger-bg: #fee2e2;
-  --color-warning-bg: #fef3c7;
   --color-warning: #92400e;
+  --color-warning-bg: #fef3c7;
+  /* Status colours */
   --color-status-pending: #b45309;
   --color-status-pending-bg: #fef3c7;
   --color-status-in-progress: #1d4ed8;
   --color-status-in-progress-bg: #dbeafe;
-  --color-status-resolved: #15803d;
+  --color-status-resolved: #166534;
   --color-status-resolved-bg: #dcfce7;
+}
+
+@layer base {
+  /* Touch targets of at least 44px for buttons and form controls. */
+  button,
+  select,
+  input:not([type='file']):not([type='checkbox']):not([type='radio']) {
+    min-height: 2.75rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
 }
 
 body {
   background-color: var(--color-canvas);
   color: var(--color-ink);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }

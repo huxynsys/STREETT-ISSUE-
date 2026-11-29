@@ -6,7 +6,7 @@ create table if not exists public.reports (
   title text not null check (char_length(trim(title)) between 1 and 120),
   description text not null check (char_length(trim(description)) between 1 and 2000),
   category text not null check (category in (
-    'pothole', 'garbage', 'water_leak', 'streetlight', 'drainage', 'road_damage', 'other'
+    'pothole', 'garbage', 'water_leak', 'streetlight', 'drainage', 'sewerage', 'public_infrastructure'
   )),
   image_url text not null,
   latitude numeric not null check (latitude between -90 and 90),

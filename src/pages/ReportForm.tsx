@@ -126,14 +126,14 @@ export function ReportForm() {
 
   if (created) {
     return (
-      <section className="mx-auto max-w-xl space-y-4 rounded-lg border border-line bg-surface p-6 text-center">
+      <section className="mx-auto max-w-xl space-y-4 rounded-xl border border-line bg-surface shadow-sm p-6 text-center">
         <h1 className="text-2xl font-bold text-status-resolved">Report submitted</h1>
         <p>Your report ID is</p>
         <p className="text-2xl font-bold tracking-wide" data-testid="report-number">
           {created.report_number}
         </p>
         <p className="text-sm text-muted">Keep this ID. You can use it to look up your report at any time.</p>
-        <Link to="/dashboard" className="inline-block rounded bg-brand px-4 py-2 font-medium text-surface">
+        <Link to="/dashboard" className="inline-flex min-h-11 items-center rounded bg-brand px-4 py-2 font-medium text-ink hover:bg-soft">
           Go to my dashboard
         </Link>
       </section>
@@ -223,7 +223,7 @@ export function ReportForm() {
           type="button"
           onClick={handleUseMyLocation}
           disabled={locating}
-          className="rounded border border-brand px-3 py-1.5 text-sm font-medium text-brand disabled:opacity-60"
+          className="rounded border border-ink px-3 py-1.5 text-sm font-medium text-ink hover:bg-soft disabled:opacity-60"
         >
           {locating ? 'Finding you…' : 'Use my location'}
         </button>
@@ -259,7 +259,7 @@ export function ReportForm() {
       </fieldset>
 
       {nearby.length > 0 && (
-        <div role="status" className="rounded-lg border border-warning bg-warning-bg p-4 text-warning">
+        <div role="status" className="rounded-xl border border-warning bg-warning-bg p-4 text-warning">
           <p className="font-semibold">Similar open reports nearby</p>
           <p className="text-sm">You can still submit, but someone may have reported this already.</p>
           <ul className="mt-2 list-disc pl-5 text-sm">
@@ -276,7 +276,7 @@ export function ReportForm() {
       )}
 
       {submitError && (
-        <p role="alert" className="rounded-lg border border-danger bg-danger-bg p-3 text-danger">
+        <p role="alert" className="rounded-xl border border-danger bg-danger-bg p-3 text-danger">
           {submitError}
         </p>
       )}
@@ -284,7 +284,7 @@ export function ReportForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-brand px-4 py-3 font-semibold text-surface disabled:opacity-60"
+        className="w-full rounded-xl bg-brand px-4 py-3 font-semibold text-ink hover:bg-soft disabled:opacity-60"
       >
         {submitting ? 'Submitting…' : 'Submit report'}
       </button>

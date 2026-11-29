@@ -62,7 +62,7 @@ export function Dashboard() {
         <button
           type="submit"
           disabled={looking}
-          className="rounded bg-brand px-4 py-2 font-medium text-surface disabled:opacity-60"
+          className="rounded bg-brand px-4 py-2 font-medium text-ink disabled:opacity-60"
         >
           {looking ? 'Looking…' : 'Look up'}
         </button>
@@ -80,7 +80,7 @@ export function Dashboard() {
       {reports.data && reports.data.length === 0 && (
         <EmptyState>
           <p>You have no reports yet.</p>
-          <Link to="/report" className="text-brand underline">
+          <Link to="/report" className="text-ink underline">
             Report an issue
           </Link>
         </EmptyState>
@@ -91,7 +91,7 @@ export function Dashboard() {
             <li key={report.id}>
               <Link
                 to={`/reports/${report.id}`}
-                className="block rounded-lg border border-line bg-surface p-4 hover:border-brand"
+                className="block rounded-xl border border-line bg-surface shadow-sm p-4 hover:border-brand"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-sm text-muted">{report.report_number}</span>

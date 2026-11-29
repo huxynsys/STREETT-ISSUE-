@@ -28,7 +28,7 @@ export function AdminGate() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto max-w-sm space-y-3 rounded-lg border border-line bg-surface p-6">
+    <form onSubmit={handleSubmit} className="mx-auto max-w-sm space-y-3 rounded-xl border border-line bg-surface shadow-sm p-6">
       <h1 className="text-xl font-bold">Admin sign in</h1>
       <div>
         <label htmlFor="passcode" className="mb-1 block text-sm font-medium">
@@ -48,7 +48,7 @@ export function AdminGate() {
           {error}
         </p>
       )}
-      <button type="submit" className="w-full rounded bg-brand px-4 py-2 font-medium text-surface">
+      <button type="submit" className="w-full rounded bg-brand px-4 py-2 font-medium text-ink">
         Enter
       </button>
     </form>

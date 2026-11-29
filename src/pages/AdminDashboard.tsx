@@ -78,7 +78,7 @@ export function AdminDashboard() {
             <li key={report.id}>
               <Link
                 to={`/admin/reports/${report.id}`}
-                className="block rounded-lg border border-line bg-surface p-4 hover:border-brand md:grid md:grid-cols-[10rem_1fr_9rem_8rem_8rem] md:items-center md:gap-4"
+                className="block rounded-xl border border-line bg-surface shadow-sm p-4 hover:border-brand md:grid md:grid-cols-[10rem_1fr_9rem_8rem_8rem] md:items-center md:gap-4"
               >
                 <span className="block text-sm text-muted">{report.report_number}</span>
                 <span className="block font-semibold">{report.title}</span>

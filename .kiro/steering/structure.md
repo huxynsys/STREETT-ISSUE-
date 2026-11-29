@@ -32,4 +32,4 @@ supabase/migrations/   SQL files, numbered 001_, 002_
 ## Rules
 - One component per file, under about 200 lines. Split when larger.
 - No hard-coded colours. Use Tailwind theme tokens from `design.md`.
-- Routes: `/`, `/report`, `/dashboard`, `/map`, `/admin`, `/admin/reports/:id`.
+- Routes: `/`, `/report`, `/dashboard`, `/reports/:id` (citizen report detail), `/map`, `/admin`, `/admin/reports/:id`.

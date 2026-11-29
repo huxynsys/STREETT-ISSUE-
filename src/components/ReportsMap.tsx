@@ -13,7 +13,7 @@ interface Props {
   className?: string;
 }
 
-export function ReportsMap({ reports, popups = true, className = 'h-96 w-full rounded-lg border border-line' }: Props) {
+export function ReportsMap({ reports, popups = true, className = 'h-96 w-full rounded-xl border border-line' }: Props) {
   const single = reports.length === 1 ? reports[0] : null;
   const center: [number, number] = single ? [single.latitude, single.longitude] : DEFAULT_CENTER;
 
@@ -33,7 +33,7 @@ export function ReportsMap({ reports, popups = true, className = 'h-96 w-full ro
                 <p className="text-xs">{categoryLabel(report.category)}</p>
                 <StatusBadge status={report.status} />
                 <p>
-                  <Link to={`/reports/${report.id}`} className="text-brand underline">
+                  <Link to={`/reports/${report.id}`} className="text-ink underline">
                     View details
                   </Link>
                 </p>

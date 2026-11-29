@@ -6,8 +6,8 @@ export type Category =
   | 'water_leak'
   | 'streetlight'
   | 'drainage'
-  | 'road_damage'
-  | 'other';
+  | 'sewerage'
+  | 'public_infrastructure';
 
 export interface Report {
   id: string;

@@ -34,9 +34,9 @@ export function ReportDetail({ report, version = 0 }: Props) {
           src={report.image_url}
           alt={`Photo of ${report.title}`}
           loading="lazy"
-          className="max-h-96 w-full rounded-lg border border-line object-cover"
+          className="max-h-96 w-full rounded-xl border border-line object-cover"
         />
-        <ReportsMap reports={[report]} popups={false} className="h-64 w-full rounded-lg border border-line md:h-full" />
+        <ReportsMap reports={[report]} popups={false} className="h-64 w-full rounded-xl border border-line md:h-full" />
       </div>
 
       <section aria-labelledby="description-heading">
@@ -67,7 +67,7 @@ export function ReportDetail({ report, version = 0 }: Props) {
                     src={update.evidence_url}
                     alt="After photo showing the fix"
                     loading="lazy"
-                    className="max-h-64 rounded-lg border border-line"
+                    className="max-h-64 rounded-xl border border-line"
                   />
                 )}
               </li>

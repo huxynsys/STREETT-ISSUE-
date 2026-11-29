@@ -32,7 +32,7 @@ export function MapPicker({ value, onChange }: Props) {
       center={value ? [value.lat, value.lng] : DEFAULT_CENTER}
       zoom={13}
       scrollWheelZoom={false}
-      className="h-64 w-full rounded-lg border border-line"
+      className="h-64 w-full rounded-xl border border-line"
     >
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
       <ClickHandler onPick={onChange} />
