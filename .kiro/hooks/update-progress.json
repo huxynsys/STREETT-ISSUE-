@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Update PROGRESS.md when the agent stops",
+      "trigger": "Stop",
+      "description": "Keeps PROGRESS.md short and current at the end of each agent run.",
+      "action": {
+        "type": "agent",
+        "prompt": "If this run changed any project files, create or update PROGRESS.md in the project root, in under 15 lines, with three sections: Works (verified features and what you checked), In progress (the current task from .kiro/specs/street-issues-mvp/tasks.md), Broken or blocked (known failures and steps waiting on the user). Only list things you actually verified as working. If nothing changed in this run, do nothing."
+      }
+    }
+  ]
+}

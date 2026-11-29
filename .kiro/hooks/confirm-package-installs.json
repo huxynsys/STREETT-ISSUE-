@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Confirm package installs",
+      "trigger": "PreToolUse",
+      "description": "Pauses for confirmation before any package install or package runner command, with a reminder to verify the package.",
+      "matcher": "execute_pwsh|control_pwsh_process",
+      "action": {
+        "type": "command",
+        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .kiro/hooks/check-package-installs.ps1",
+        "timeout": 15
+      }
+    }
+  ]
+}
