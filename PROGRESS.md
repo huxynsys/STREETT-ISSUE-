@@ -1,12 +1,13 @@
 # Progress
 
-## Works (verified)
-- All 53 TypeScript files parse (syntax check). The dependency-free `src/lib/` files pass `tsc --strict`.
+## Works (verified in GitHub Actions CI, run 46250706377)
+- `npm install`, `npm run test -- --run` (15 files, all tests pass), `npm run lint` (0 errors, 0 warnings), `npm run build` (succeeds).
+- Code for tasks 1-8 and 10-12 is in place.
 
 ## In progress
-- Tasks 1-8 and 10-12 are written, with tests, on branch `mvp-build` (PR #1). Palette, categories, 44px targets and focus ring now follow `.kiro/steering/design.md` and `structure.md`.
+- Task 9: deploy to Vercel, then check the live URL end to end.
 
 ## Broken or blocked
-- Not run: `npm install`, `npm run build`, `npm run lint`, `npm run test -- --run`. The sandbox blocks the npm registry (403). Run them locally and send failures.
-- Waiting on the user: Supabase project and `.env.local`, running `001_init.sql` (and optionally `seed.sql`), Vercel deploy (task 9), 320px check in a browser.
-- The package-install hook targets PowerShell (`execute_pwsh`) and does not fire in this bash sandbox.
+- Not verified against a real Supabase project or in a real browser (sandbox has no network; tests mock Supabase and Leaflet).
+- Waiting on the user: Supabase project, `.env.local`, run `001_init.sql` and `seed.sql`, Vercel deploy, 320px check.
+- The package-install hook targets PowerShell and does not fire in a bash shell.
