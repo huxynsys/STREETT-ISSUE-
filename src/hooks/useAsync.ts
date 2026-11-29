@@ -25,7 +25,6 @@ export function useAsync<T>(fn: () => Promise<T>, deps: readonly unknown[]) {
     return () => {
       active = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [...deps, attempt]);
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);

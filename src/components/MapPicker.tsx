@@ -17,7 +17,7 @@ function Recenter({ value }: { value: Point | null }) {
   const map = useMap();
   useEffect(() => {
     if (value) map.setView([value.lat, value.lng], map.getZoom());
-  }, [map, value?.lat, value?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [map, value?.lat, value?.lng]);
   return null;
 }
 
